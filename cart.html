@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cookie</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+    <header class="hero">
+        <div class="container">
+            <div class="top-bar">
+                <a href="#">
+                    <div class="menu" onclick="openMenu()">☰ Menu
+                    </div>
+                </a>
+                <a href="#">
+                    <div class="button">
+                        <button>Order</button>
+                    </div>
+                </a>
+            </div>
+    </header>
+    <div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+    <div id="sidebar" class="sidebar">
+        <div class="close-btn">x</div>
+        <a href="index.html" class="a1">Home</a>
+        <hr>
+        <a href="cookie.html">Cookies</a>
+        <hr class="hr2">
+        <a href="coffee.html">Drinks</a>
+        <hr class="hr2">
+        <a href="donut.html">Donuts</a>
+        <hr class="hr2">
+        <a href="pie.html">Pie</a>
+        <hr class="hr2">
+        <a href="#" class="a1">Cart</a>
+    </div>
+    <main>
+        <div class="container">
+            <div class="cart">
+                <div class="text-content">
+                    Shoping cart</div>
+                <div class="cart-table">
+                    <div class="cart-header">
+                        <span>Product</span>
+                        <span>Quantity</span>
+                        <span>Total</span>
+                    </div>
+
+                    <div class="cart-item" data-price="220">
+                        <div class="product">
+                            <img src="./pic/cookie.png">
+                            <div>
+                                <h4>Cookie’s name</h4>
+                                <p>Cookie’s name</p>
+                            </div>
+                        </div>
+
+                        <div class="quantity">
+                            <button class="minus">-</button>
+                            <span class="count">1</span>
+                            <button class="plus">+</button>
+                        </div>
+
+                        <div class="total">$<span class="item-total">220</span></div>
+                    </div>
+
+                    <div class="cart-item" data-price="220">
+                        <div class="product">
+                            <img src="./pic/cookie.png">
+                            <div>
+                                <h4>Cookie’s name</h4>
+                                <p>Cookie’s name</p>
+                            </div>
+                        </div>
+
+                        <div class="quantity">
+                            <button class="minus">-</button>
+                            <span class="count">1</span>
+                            <button class="plus">+</button>
+                        </div>
+
+                        <div class="total">$<span class="item-total">220</span></div>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+                    <a href="#"><button class="update">Update cart</button></a>
+                    <a href="payment.html"><button class="order-now">Order now</button></a>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-content1">
+                    <img src="./pic/logo-footer.png" alt="logopng"></div>
+                <div class="content">
+                    <div class="footer-content2">
+                        <div class="footer-text2">
+                            <h3>Profile</h3>
+                            <p>Bakeries</p>
+                            <p>Our specials</p>
+                        </div>
+                    </div>
+                    <div class="footer-content3">
+                        <div class="footer-text3">
+                            <h3>My Orders</h3>
+                            <p>Bakeries</p>
+                            <p>Our specials</p>
+                        </div>
+                    </div>
+                    <div class="footer-content4">
+                        <div class="footer-text4">
+                            <h3>Profile</h3>
+                            <p>Bakeries</p>
+                            <p>Our specials</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="socials">
+                <img src="./pic/WhatsApp.svg" alt="whatsapp" class="whatsapp">
+                <img src="./pic/TikTok.svg" alt="tiktok" class="tiktok">
+                <img src="./pic/Instagram.svg" alt="instagram" class="instagram">
+                <img src="./pic/Twitter Bird.svg" alt="twitter" class="twitter">
+                <img src="./pic/Facebook F.svg" alt="facebook" class="facebook">
+            </div>
+        </div>
+        </div>
+        </div>
+    </footer>
+    <script>
+        function openMenu() {
+    document.getElementById("sidebar").classList.add("active");
+    document.getElementById("overlay").classList.add("active")
+}
+
+function closeMenu() {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+document.querySelector(".close-btn").addEventListener("click", closeMenu);
+
+const items = document.querySelectorAll(".cart-item");
+
+function updateCartTotal() {
+    let grandTotal = 0;
+
+    items.forEach(item => {
+        const itemTotal = parseInt(
+            item.querySelector(".item-total").textContent
+        );
+        grandTotal += itemTotal;
+    });
+
+    localStorage.setItem("cartTotal", grandTotal);
+}
+
+items.forEach(item => {
+    const plus = item.querySelector(".plus");
+    const minus = item.querySelector(".minus");
+    const countEl = item.querySelector(".count");
+    const totalEl = item.querySelector(".item-total");
+    const price = parseInt(item.dataset.price);
+
+    let count = parseInt(countEl.textContent);
+
+    plus.addEventListener("click", () => {
+        count++;
+        countEl.textContent = count;
+        totalEl.textContent = count * price;
+        updateCartTotal();
+    });
+
+    minus.addEventListener("click", () => {
+        if (count > 1) {
+            count--;
+            countEl.textContent = count;
+            totalEl.textContent = count * price;
+            updateCartTotal();
+        }
+    });
+});
+updateCartTotal();
+    </script>
+</body>
+
+</html>

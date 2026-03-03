@@ -1,0 +1,381 @@
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Itim", sans-serif;
+}
+
+:root{
+    --pink-sherbet: #EFA0AD;
+    --earthy-khaki: #E7AF76;
+    --wild-willow: #B5C272;
+    --wheat: #a09c95;
+    --dull-copper: #B5765E;
+    --guava-pink: #F28AA1;
+}
+
+body{
+    background-color: #fff;
+}
+
+.container{
+    margin: 0 auto;
+    width: 1008px;
+}
+
+.user-icon a{
+    margin-right: 10px;
+    margin-left: 45px;
+    text-decoration: none;
+    color: black;
+}
+.user-icon{
+    font-size: 30px;
+}
+.order-btn{
+    width: 180px;
+    height: 50px;
+    border: none;
+    border-radius: 25px;
+    margin-right: 45px;
+    background-color: black;
+    color: var(--pink-sherbet);
+    font-size: 24px;
+}
+.card-count {
+    position: absolute;
+    top: 10px;
+    right: 40px;
+    background: red;
+    color: white;
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+header {
+    height: 80px;
+    background: var(--pink-sherbet);
+}
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px ;
+}
+.img{
+    display: flex;
+    gap: 10px;
+}
+.img img{
+    width: 200px;
+}
+.btn1{
+    border: none;
+    width: 220px;
+    height: 280px;
+    border-radius: 30px;
+    background-color: var(--earthy-khaki);
+}
+.btn2{
+    border: none;
+    width: 220px;
+    height: 280px;
+    border-radius: 30px;
+    background-color: var(--wild-willow);
+}
+.btn3{
+    border: none;
+    width: 220px;
+    height: 280px;
+    border-radius: 30px;
+    background-color: var(--wheat);
+}
+.btn4{
+    border: none;
+    width: 220px;
+    height: 280px;
+    border-radius: 30px;
+    background-color: var(--dull-copper);
+}
+.btn5{
+    border: none;
+    width: 220px;
+    height: 280px;
+    border-radius: 30px;
+    background-color: var(--guava-pink);
+}
+
+
+.s1{
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    text-align: center;
+}
+.text1{
+    margin-top: 75px;
+    font-size: 64px;
+    color: var(--guava-pink);
+}
+.img{
+    display: inline-block;
+    margin-right: 10px;
+}
+
+
+
+.pic{
+    display: inline-block;
+    margin-left: 150px;
+}
+.pic img{
+    width: 450px;
+}
+.text2{
+    display: inline-block;
+    width: 700px;
+    float: right;
+    margin-top: 40px;
+}
+.text-title{
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+}
+.text-descr{
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+.button1 button{
+    border:none;
+    width: 150px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: white;
+    color: var(--earthy-khaki);
+    font-size: 18px;
+    cursor: pointer;
+}
+.s2{
+    height: 300px;
+    background-color: var(--earthy-khaki);
+    margin-bottom: 200px;
+}
+
+
+
+.pic1{
+    display: inline-block;
+}
+.pic1 img{
+    width: 450px;
+}
+.button2 button{
+    border:none;
+    width: 150px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: white;
+    color: var(--wild-willow);
+    font-size: 18px;
+    cursor: pointer;
+}
+.text3{
+    display: inline-block;
+    width: 700px;
+    float: left;
+    margin-top: 40px;
+    margin-left: 200px;
+}
+.s3{
+    height: 300px;
+    background-color: var(--wild-willow);
+    margin-bottom: 200px;
+}
+
+
+.s4{
+    height: 300px;
+    background-color: var(--wheat);
+    margin-bottom: 200px;
+}
+.text4{
+    display: inline-block;
+    width: 700px;
+    float: right;
+    margin-top: 40px;
+}
+.button3 button{
+    border:none;
+    width: 150px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: white;
+    color: var(--wheat);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.pic3{
+    display: inline-block;
+}
+.pic3 img{
+    width: 450px;
+}
+.button4 button{
+    border:none;
+    width: 150px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: white;
+    color: var(--dull-copper);
+    font-size: 18px;
+    cursor: pointer;
+}
+.text5{
+    display: inline-block;
+    width: 700px;
+    float: left;
+    margin-top: 40px;
+    margin-left: 200px;
+}
+.s5{
+    height: 300px;
+    background-color: var(--dull-copper);
+    margin-bottom: 200px;
+}
+
+.s6{
+    height: 300px;
+    background-color: var(--guava-pink);
+    margin-bottom: 200px;
+}
+.text6{
+    display: inline-block;
+    width: 700px;
+    float: right;
+    margin-top: 40px;
+}
+.button5 button{
+    border:none;
+    width: 150px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: white;
+    color: var(--guava-pink);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+footer {
+    padding-bottom: 28px;
+    padding-top: 28px;
+    height: 300px;
+    background-color: #F7B2BD;
+}
+.footer-content1 img {
+    width: 250px;
+}
+.footer-content1 {
+    width: 100px;
+}
+.content {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+}
+.socials {
+    display: flex;
+    flex-direction: row;
+    margin-top: 30px;
+    width: 100px;
+    gap: 10px;
+}
+.socials img {
+    margin-left: 10px;
+    width: 30px;
+}
+.footer-text{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar {
+    position: absolute;
+    left: -300px;
+    top: 69px;
+    width: 280px;
+    height: 500px;
+    background: #FFFFFF;
+    padding: 20px 40px;
+    transition: 0.3s;
+    border-radius: 0 20px 20px 0;
+}
+
+.sidebar a {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px 0;
+    text-decoration: none;
+    color: black;
+}
+
+.sidebar .a1 {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0;
+    text-decoration: none;
+    color: black;
+}
+
+hr {
+    border-color: #F7B2BD;
+}
+
+.hr2 {
+    width: 50%;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.sidebar.active {
+    left: 0;
+}

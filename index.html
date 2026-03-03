@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cookie</title>
+    <link rel="stylesheet" href="stylein.css">
+</head>
+
+<body>
+    <header class="hero">
+        <div class="container">
+            <div class="top-bar">
+                <a href="#">
+                    <div class="menu" onclick="openMenu()">☰ Menu</div>
+                </a>
+                <a href="cart.html">
+                    <div class="button">
+                        <button>Order</button>
+                    </div>
+                </a>
+            </div>
+
+            <div class="logo">
+                <img src="./pic/logo.png" alt="">
+            </div>
+    </header>
+
+    <div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+    <div id="sidebar" class="sidebar">
+        <div class="close-btn">x</div>
+        <a href="#" class="a1">Home</a>
+        <hr>
+        <a href="cookie.html">Cookies</a>
+        <hr class="hr2">
+        <a href="coffee.html">Drinks</a>
+        <hr class="hr2">
+        <a href="donut.html">Donuts</a>
+        <hr class="hr2">
+        <a href="pie.html">Pie</a>
+        <hr class="hr2">
+        <a href="cart.html" class="a1">Cart</a>
+    </div>
+
+    <main>
+        <div class="container">
+            <div class="text-content1">
+                <h2>Build your own</h2>
+            </div>
+            <div class="table">
+                <table>
+                    <tr class="dropdown">
+                        <td class="label">BASE</td>
+                        <td class="value">Classic Sugar</td>
+                        <td class="arrow">▼</td>
+
+                        <td class="options">
+                            <div>Classic Sugar</div>
+                            <div>Chocolate</div>
+                            <div>Red Velvet</div>
+                        </td>
+                    </tr>
+                    <tr class="dropdown">
+                        <td class="label">FILLING</td>
+                        <td class="value">Milk Chocolate Chunks</td>
+                        <td class="arrow">▼</td>
+
+                        <td class="options">
+                            <div>Milk Chocolate Chunks</div>
+                            <div>Caramel</div>
+                            <div>Strawberry Jam</div>
+                        </td>
+                    </tr>
+                    <tr class="dropdown">
+                        <td class="label">TOPPING</td>
+                        <td class="value">Vanilla Glaze</td>
+                        <td class="arrow">▼</td>
+
+                        <td class="options">
+                            <div>Vanilla Glaze</div>
+                            <div>Chocolate Drizzle</div>
+                            <div>Powdered Sugar</div>
+                        </td>
+                    </tr>
+                    <tr class="dropdown">
+                        <td class="label">SIZE</td>
+                        <td class="value">Snack Size</td>
+                        <td class="arrow">▼</td>
+
+                        <td class="options">
+                            <div>Snack Size</div>
+                            <div>Medium</div>
+                            <div>Large</div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-content1">
+                    <img src="./pic/logo-footer.png" alt="logopng"></div>
+                <div class="content">
+                    <div class="footer-content2">
+                        <div class="footer-text2">
+                            <h3>Profile</h3>
+                            <p>Bakeries</p>
+                            <p>Our specials</p>
+                        </div>
+                    </div>
+                    <div class="footer-content3">
+                        <div class="footer-text3">
+                            <h3>My Orders</h3>
+                            <p>Bakeries</p>
+                            <p>Our specials</p>
+                        </div>
+                    </div>
+                    <div class="footer-content4">
+                        <div class="footer-text4">
+                            <h3>Profile</h3>
+                            <p>Bakeries</p>
+                            <p>Our specials</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="socials">
+                <img src="./pic/WhatsApp.svg" alt="whatsapp" class="whatsapp">
+                <img src="./pic/TikTok.svg" alt="tiktok" class="tiktok">
+                <img src="./pic/Instagram.svg" alt="instagram" class="instagram">
+                <img src="./pic/Twitter Bird.svg" alt="twitter" class="twitter">
+                <img src="./pic/Facebook F.svg" alt="facebook" class="facebook">
+            </div>
+        </div>
+        </div>
+        </div>
+    </footer>
+
+    <script>
+        function openMenu() {
+    document.getElementById("sidebar").classList.add("active");
+    document.getElementById("overlay").classList.add("active")
+}
+
+function closeMenu() {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+document.querySelector(".close-btn").addEventListener("click", closeMenu);
+
+
+function initDropdowns() {
+
+    const dropdowns = document.querySelectorAll(".dropdown");
+
+    dropdowns.forEach(function(drop) {
+
+        const arrow = drop.querySelector(".arrow");
+        const options = drop.querySelector(".options");
+        const value = drop.querySelector(".value");
+
+        arrow.addEventListener("click", function(e) {
+            e.stopPropagation();
+
+            document.querySelectorAll(".options").forEach(function(opt) {
+                if (opt !== options) {
+                    opt.style.display = "none";
+                }
+            });
+
+            if (options.style.display === "block") {
+                options.style.display = "none";
+            } else {
+                options.style.display = "block";
+            }
+        });
+
+        options.querySelectorAll("div").forEach(function(option) {
+            option.addEventListener("click", function() {
+                value.textContent = option.textContent;
+                options.style.display = "none";
+            });
+        });
+
+    });
+
+    document.addEventListener("click", function() {
+        document.querySelectorAll(".options").forEach(function(opt) {
+            opt.style.display = "none";
+        });
+    });
+}
+
+document.addEventListener("DOMContentLoaded", initDropdowns);
+    </script>
+</body>
+
+</html>
